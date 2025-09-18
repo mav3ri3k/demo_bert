@@ -58,6 +58,19 @@ class AnalogyRunner:
                 break
         return results
 
+    def compose_vector(
+        self,
+        positive: Sequence[str],
+        negative: Sequence[str],
+    ) -> torch.Tensor:
+        return self._compose(list(positive), list(negative))
+
+    def candidate_vector(self, token: str) -> torch.Tensor:
+        if token not in self.candidate_pool:
+            raise KeyError(f"Token '{token}' not found in candidate pool.")
+        index = self.candidate_pool.index(token)
+        return self._candidate_vectors[index]
+
     def _compose(
         self,
         positive_tokens: Sequence[str],
